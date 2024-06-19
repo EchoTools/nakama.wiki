@@ -1,5 +1,20 @@
 # EVR Game Server wiki
 
+## API
+
+### /v2/rpc/match - Match Details
+
+Request Payload:
+
+```json
+{
+  "match_ids": [
+    "8b09382d-3df5-4f5a-ae66-58ca4cb87ee9.dev-nakama",
+  ],
+}
+```
+
+NOTE: If the request payload is empty, all matches are returned.
 
 ## System Groups
 
