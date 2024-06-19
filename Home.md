@@ -6,6 +6,8 @@
 
 Session Tokens are required to use non-public API endpoints.
 
+Authenticate with user_id, discord_id, or username.
+
 ```sh
 curl --location 'http://localhost:7350/v2/rpc/account/authenticate/password?unwrap=null&http_key=95cb0fce-dead-beef-dead-20a4cce4942d' \
 --header 'Content-Type: application/json' \
@@ -35,16 +37,23 @@ curl --location 'http://localhost:7350/v2/rpc/account/authenticate/password?unwr
 }'
 ```
 
-Returns the new session and refresh token.
+Returns:
+```json
+{
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0aWQiOiI5MDNmODYzMC1mMjkwLTRjMzMtODMyMS0xNDczZDc3ODE2OWMiLCJ1aWQiOiIwODE1MmFkNC1mMmJlLTRmOTMtODNiOS1lZTU1MDFlYjk0ZDciLCJ1c24iOiJzcHJvY2tlZSIsImV4cCI6MTcxODgzODc0NX0.29NaXG-Auw0W8sqdlNJcKL-KS5F8mS-zl3BemUEiHK4",
+    "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0aWQiOiI5MDNmODYzMC1mMjkwLTRjMzMtODMyMS0xNDczZDc3ODE2OWMiLCJ1aWQiOiIwODE1MmFkNC1mMmJlLTRmOTMtODNiOS1lZTU1MDFlYjk0ZDciLCJ1c24iOiJzcHJvY2tlZSIsImV4cCI6MTcxODgzNTE0NX0.IsJ7DAQIreK0brTAMkmUoytj4-c_XHlwWvuAW0jJ1_0"
+}
+```
 
-Use the token in the request header: `Authorization: Bearer <token>`
+### RPC Endpoints
 
-### Endpoints
+To authenticate to the endpoints, you will need the HTTP key, and a valid session token
 
 #### Match Details - `/v2/rpc/match`
 
 NOTE: If the request payload is empty, all matches are returned.
 
+Request:
 
 
 
