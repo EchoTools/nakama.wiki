@@ -8,6 +8,8 @@ Session Tokens are required to use non-public API endpoints.
 
 Authenticate with user_id, discord_id, or username.
 
+Request:
+
 ```sh
 curl --location 'http://localhost:7350/v2/rpc/account/authenticate/password?unwrap=null&http_key=95cb0fce-dead-beef-dead-20a4cce4942d' \
 --header 'Content-Type: application/json' \
@@ -49,7 +51,7 @@ Returns:
 
 To authenticate to the endpoints, you will need the HTTP key, and a valid session token
 
-#### Account Lookup - `/v2/rpc/account/lookup
+#### Account Lookup - `/v2/rpc/account/lookup`
 
 To lookup the details of an account:
 
