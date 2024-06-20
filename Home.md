@@ -74,6 +74,38 @@ Returns:
     "avatar_url": "https://cdn.discordapp.com/avatars/695081603180789771/0d2cf2e3e861a9491894bde54a81a54b.png?size=512"
 }
 ```
+
+
+
+#### Player Lookup - '/v2/
+
+Player lookup will return the Discord ID, Username, and Nakama ID for exact matches of a lookup.
+
+NOTE: you can search for `discord_id`, `user_id`, or `username`.
+For example:
+
+```sh
+curl --location 'http://localhost:7350/v2/rpc/account/lookup?unwrap=null' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiIwODE1MmFkNC1mMmJlLTRmOTMtODNiOS1lZTU1MDFlYjk0ZDciLCJ1c24iOiJzcHJvY2tlZSIsImV4cCI6MTcxODg3NTkyNX0.fHSusH-aqMN9iVC_goyfl7TH46OTv4jYXCt3JQhylYY' \
+--data '{
+    "discord_id": "695081603180789771"
+}'
+```
+
+Response:
+```json
+{
+    "id": "08152ad4-f2be-4f93-83b9-ee5501eb94d7",
+    "discord_id": "695081603180789771",
+    "username": "sprockee",
+    "display_name": "sprockee",
+    "avatar_url": "https://cdn.discordapp.com/avatars/695081603180789771/0d2cf2e3e861a9491894bde54a81a54b.png?size=512"
+}
+```
+
+
+
 #### Match Details - `/v2/rpc/match`
 
 NOTE: If the request payload is empty, all matches are returned.
