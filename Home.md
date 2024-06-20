@@ -77,7 +77,7 @@ Returns:
 
 
 
-#### Player Lookup - '/v2/
+#### Player Lookup - `/v2/rpc/account/lookup`
 
 Player lookup will return the Discord ID, Username, and Nakama ID for exact matches of a lookup.
 
