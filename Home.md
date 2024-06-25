@@ -112,13 +112,72 @@ NOTE: If the request payload is empty, all matches are returned.
 
 Request:
 
+#### Prepare Match - `/v2/rpc/match/prepare`
 
+Matches can be "prepared" and only started when the first player joins.
+
+Request:
+```json
+{
+    "id": "777f13d6-0080-4b71-8665-9783062c4fc7.dev-nakama",
+    "mode": "echo_arena_private",
+    "level": "echo_arena",
+    "role_alignments": {
+        "267489979125596170": "blue",
+        "695081603180789771": "orange"
+    },
+    "start_time": "2024-06-25T10:10:00Z"
+}
+```
+
+Response:
+```json
+{
+    "id": "777f13d6-0080-4b71-8665-9783062c4fc7.dev-nakama",
+    "signal_payload": "{\n  \"UserId\": \"\",\n  \"Signal\": 2,\n  \"Data\": \"ewogICJpZCI6ICIiLAogICJsb2JieV90eXBlIjogInB1YmxpYyIsCiAgImJyb2FkY2FzdGVyIjogewogICAgImVuZHBvaW50IjogIiIKICB9LAogICJzdGFydGVkIjogZmFsc2UsCiAgInN0YXJ0X3RpbWUiOiAiMjAyNC0wNi0yNVQxMDoxMDowMFoiLAogICJzcGF3bmVkX2J5IjogIjA4MTUyYWQ0LWYyYmUtNGY5My04M2I5LWVlNTUwMWViOTRkNyIsCiAgIm1vZGUiOiAiZWNob19hcmVuYV9wcml2YXRlIiwKICAic2Vzc2lvbl9zZXR0aW5ncyI6IHsKICAgICJhcHBpZCI6ICIiLAogICAgImdhbWV0eXBlIjogMCwKICAgICJsZXZlbCI6IG51bGwKICB9LAogICJsaW1pdCI6IDEyLAogICJ0ZWFtX2FsaWdubWVudHMiOiB7CiAgICAiMDgxNTJhZDQtZjJiZS00ZjkzLTgzYjktZWU1NTAxZWI5NGQ3IjogMSwKICAgICI1YWE4M2M3Ny01MGUwLTQ1OTgtYmZkNi00ZjdiMzliNTAzYmIiOiAwCiAgfQp9\"\n}",
+    "label": {
+        "id": "777f13d6-0080-4b71-8665-9783062c4fc7.dev-nakama",
+        "open": true,
+        "lobby_type": "private",
+        "broadcaster": {
+            "sid": "58fd16b6-3304-11ef-a077-66d3ff8a653b",
+            "oper": "c239683b-1183-46b2-9d13-56363958d6ec",
+            "group_ids": [
+                "e6a5387f-506e-4f05-99cf-977417a146ae"
+            ],
+            "endpoint": "192.168.56.1:174.58.161.237:6792",
+            "version_lock": 14280634968751706381,
+            "regions": [
+                "default",
+                "0xf1e60114d33c122a",
+                "0xd5a260c6a990722f",
+                "0x2f91d3794c71ad61"
+            ],
+            "server_id": 3427753309332680033
+        },
+        "started": false,
+        "start_time": "2024-06-25T10:12:49.849537117-05:00",
+        "spawned_by": "08152ad4-f2be-4f93-83b9-ee5501eb94d7",
+        "group_id": "00000000-0000-0000-0000-000000000000",
+        "mode": "echo_arena_private",
+        "level": "mpl_arena_a",
+        "session_settings": {
+            "appid": "1369078409873402",
+            "gametype": 691594351282457603,
+            "level": 6300205991959903307
+        },
+        "limit": 12,
+        "player_limit": 10,
+        "team_size": 5
+    }
+}
+```
 
 ## System Groups
 
 
 ### Bots
 
-Member of the *Global Bots* group may join multiple matches. The session id to identify players in a match through
- nakama, but echo use the EVRID (e.g. DMO-123412341234). If the bot tries to
+Member of the *Global Bots* group may join multiple matches. The game server uses session ID is used to track players
+in a match, but echo clients/broadcasters use the EVRID (e.g. DMO-123412341234). If the bot tries to
 join a match that another bot with the same EVR ID, it will be rejected.
