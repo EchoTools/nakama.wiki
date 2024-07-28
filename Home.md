@@ -124,7 +124,7 @@ Request:
 {
     "id": "777f13d6-0080-4b71-8665-9783062c4fc7.dev-nakama",
     "mode": "echo_arena_private",
-    "level": "echo_arena",
+    "level": "mpl_arena_a",
     "role_alignments": {
         "267489979125596170": "blue",
         "695081603180789771": "orange"
