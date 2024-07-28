@@ -1,5 +1,8 @@
 # EVR Game Server wiki
 
+[Guilds|Guilds.md]
+
+
 ## API
 
 ### Obtaining a Session Token
@@ -181,3 +184,27 @@ Response:
 Member of the *Global Bots* group may join multiple matches. The game server uses session ID is used to track players
 in a match, but echo clients/broadcasters use the EVRID (e.g. DMO-123412341234). If the bot tries to
 join a match that another bot with the same EVR ID, it will be rejected.
+
+
+## Supporting/Requiring Features on Clients/Servers
+
+If there is a need for a client and server to specify a feature, and a client to require that feature. Use the following method.
+
+### config.json
+
+ - `serverdb_host`:
+  - `features` the broadcaster supports
+ - `matchingservice_host`:
+  -  `features=` features that the client supports
+   - `required_features=` features that client requires matches that it creates to support
+
+If a game client defines the URL parameter `required_features=` on the `matching_host` URL--nakama will--when creating a match:
+  - only select a broadcaster that supports the given feature(s).
+  - populate the `required_features` field of the match label.
+  - embed the list of `required_features=` into the `SessionSetttings` JSON payload of `LobbySessionStart`.
+
+When a game client attempts to join a match--while missing a feature--, then nakama will reject the join attempt with IncompatibleServer error code of LobbySessionFailure.
+
+It will be up to the game server to vet/confirm/handle clients that improperly have features defined when they shouldn't.
+
+Matches created as a result of `LobbyFindSessionRequest` will ignore `required_features`.
