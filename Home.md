@@ -1,8 +1,8 @@
 # EVR Game Server wiki
 
 [Guilds|Guilds.md]
-
-
+[GameServers|GameServers.md]
+[Matchmaking|Matchmaking.md]
 ## API
 
 ### Obtaining a Session Token
