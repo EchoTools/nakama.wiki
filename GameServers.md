@@ -39,7 +39,7 @@ These values are automatically added to the server's regions list (and may be us
 - The Discord Server ID of the guilds the server is allowed to host games
 for.
 
-NOTE: When note defined, 'default' is used.
+NOTE: When not defined--**even when `-serverregion` is used on the command line**, 'default' is added to the list.
 
 
 ### Prioritization
