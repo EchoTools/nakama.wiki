@@ -11,7 +11,6 @@ activate Pipeline
 Pipeline-->*MatchmakingSession:<<create>>
 activate GameClient
 Pipeline->GameClient:LobbyPingRequest
-activate GameClient
 deactivate Pipeline
 GameClient->GameServer:ping
 activate GameServer
@@ -32,10 +31,9 @@ matchHandler--xMember:reject lobby full
 deactivate matchHandler
 Member->>matchHandler:tries to join leader's lobby
 activate matchHandler
-matchHandler-->Member:accept
+matchHandler-->>Member:accept
 deactivate matchHandler
-
-matchHandler->Member:accept
+Member->matchHandler:Join
 end
 Member->GameClient:LobbySessionSuccess
 destroysilent Member
@@ -59,6 +57,19 @@ end
 
 matchmaker->matchmaker:MatchMade, builds match
 
-matchmaker->GameClient:LobbySessionSuccess to whole party at once
+matchmaker->GameClient:LobbySessionSuccess (connection info) to whole party at once
+
+GameClient->GameServer:ping
+activate GameServer
+GameServer->GameClient:pong
+deactivate GameServer
+
+GameServer->Pipeline:New Entrant
+activate Pipeline
+Pipeline-->GameServer:Accept Entrant
+deactivate Pipeline
+GameClient->Pipeline:LobbySessionsRequest
+Pipeline->GameClient:LobbySessionsSuccess (entrant ID)
+
 
 ```
