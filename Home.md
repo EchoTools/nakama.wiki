@@ -176,6 +176,32 @@ Response:
 }
 ```
 
+#### Set Next Match - `/v2/rpc/player/setnextmatch`
+
+The player's next match may be set by calling this RPC. Once set, the next time the user matchmakes, they will be sent to that match. The target player may be set via `user_id` or `discord_id`. If omitted, the caller's next match is set. If the match_id is left blank, the next match value will be cleared.
+
+Note: 'role' is optional, and maybe one of `blue`, `orange`, or `spectator`
+
+Request:
+
+```json
+{
+    "discord_id": "695081603180789771",
+    "match_id": "777f13d6-0080-4b71-8665-9783062c4fc7.dev-nakama",
+    "role": "orange",
+}
+```
+
+Response:
+
+```json
+{
+    "user_id": "580230ee-3866-446f-8f3f-6cc68e3c8621",
+    "match_id": "777f13d6-0080-4b71-8665-9783062c4fc7.dev-nakama",
+    "role": "orange",
+}
+```
+
 ## System Groups
 
 
