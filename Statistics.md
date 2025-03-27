@@ -114,10 +114,14 @@ function float64ToInt64Pair(f) {
     const buffer = new ArrayBuffer(8);
     const floatView = new Float64Array(buffer);
     const uintView = new Uint32Array(buffer);
+    const intView = new Int32Array(buffer);
     
     floatView[0] = f;
     let high = uintView[1];
     let low = uintView[0];
+    
+    if (intView[1] < 0) high += 1 << 32;
+    if (intView[0] < 0) low += 1 << 32;
 
     return [high, low];
 }
@@ -126,10 +130,14 @@ function int64PairToFloat64(high, low) {
     const buffer = new ArrayBuffer(8);
     const floatView = new Float64Array(buffer);
     const uintView = new Uint32Array(buffer);
+    const intView = new Int32Array(buffer);
+    
+    if (high >= 1 << 32) high -= 1 << 32;
+    if (low >= 1 << 32) low -= 1 << 32;
     
     uintView[1] = high;
     uintView[0] = low;
-
+    
     return floatView[0];
 }
 ```
