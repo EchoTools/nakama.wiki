@@ -50,21 +50,6 @@ func Int64PairToFloat64(high, low int64) float64 {
 import struct
 
 
-// Int64PairToFloat64 decodes a pair of int64 values to a float64.
-func Int64PairToFloat64(high, low int64) float64 {
-	// Convert the unsigned uint64 equivalents back to signed int64
-	if high >= 1<<32 {
-		high -= 1 << 32
-	}
-	if low >= 1<<32 {
-		low -= 1 << 32
-	}
-
-	bits := uint64(high)<<32 | uint64(low)
-	return math.Float64frombits(bits)
-}
-
-
 def int64_pair_to_float64(high: int, low: int) -> float:
     # Convert unsigned uint64 equivalents back to signed int64
     if high >= 1 << 32:
@@ -74,6 +59,22 @@ def int64_pair_to_float64(high: int, low: int) -> float:
 
     bits = (high << 32) | low
     return struct.unpack('>d', struct.pack('>Q', bits))[0]
+
+
+def float64_to_int64_pair(f: float) -> tuple[int, int]:
+    # Get IEEE 754 representation as an integer
+    bits = struct.unpack('>Q', struct.pack('>d', f))[0]
+    high = bits >> 32         # Extract high 32 bits
+    low = bits & 0xFFFFFFFF   # Extract low 32 bits
+
+    # Ensure proper sorting, convert signed int64 to unsigned uint64 equivalent
+    if high < 0:
+        high += 1 << 32
+    if low < 0:
+        low += 1 << 32
+
+    return high, low
+
 ```
 
 ### C# Example
