@@ -16,7 +16,7 @@ The URL parameters of the `serverdb_host` are used to define the gameservers con
 
 Servers are required to use password authentication. This is done through the following url parameters.
 
-- `discordid` - the discord ID of the server operator with server-host roles in guilds.
+- `discord_id` - the discord ID of the server operator with server-host roles in guilds.
 - `password` - a password used to authenticate. This password is set the first time the server connects, and once set, requires all clients using that account to use password authentication.
 
 ### Guild Permissions
