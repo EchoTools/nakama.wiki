@@ -6,6 +6,8 @@
 
 [[Matchmaking|Matchmaking.md]]
 
+[[Leaderboards|Leaderboards.md]]
+
 ## Obtaining a Session Token
 
 Session Tokens are required to use non-public API endpoints.
